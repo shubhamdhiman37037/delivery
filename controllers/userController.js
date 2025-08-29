@@ -1,5 +1,4 @@
 const Models = require("../models/index");
-const { Op, Sequelize, literal, where } = require("sequelize");
 const commonHelper = require("../helpers/commonHelper");
 const Joi = require("joi");
 const { err, failures, successe } = require("../helpers/response");
