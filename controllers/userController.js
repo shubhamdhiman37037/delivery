@@ -1,4 +1,5 @@
 const Models = require("../models/index");
+
 const commonHelper = require("../helpers/commonHelper");
 const Joi = require("joi");
 const { err, failures, successe } = require("../helpers/response");
@@ -353,9 +354,15 @@ module.exports = {
         payload.value.currentPass,
         user.password
       );
+      if (!validPass) {
+        return commonHelper.failure(res, failures.invalid);
+      }
+      const password = payload.value.newPass;
+
+      const hashPassword = await commonHelper.bcryptpass(password);
       const changepas = await Models.userModel.update(
-        { password: payload.value.newPass },
-        { where: { id: userId, password: payload.value.currentPass } }
+        { password: hashPassword },
+        { where: { id: userId } }
       );
       return commonHelper.success(res, successe.updateProfile, changepas);
     } catch (error) {
